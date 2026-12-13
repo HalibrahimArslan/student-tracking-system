@@ -30,7 +30,7 @@ export function Pagination({ pageInfo, path, searchParams, noun = 'kayıt' }: { 
       </p>
       <div className="flex items-center gap-1">
         {page > 1 ? (
-          <Link href={href(page - 1)} className={`${step} border border-line bg-white text-ink hover:border-primary hover:bg-primary-soft hover:text-primary`} aria-label="Önceki sayfa">
+          <Link href={href(page - 1)} className={`${step} border border-line bg-surface text-ink hover:border-primary hover:bg-primary-soft hover:text-primary`} aria-label="Önceki sayfa">
             <Icon name="chevronLeft" />
           </Link>
         ) : (
@@ -51,7 +51,7 @@ export function Pagination({ pageInfo, path, searchParams, noun = 'kayıt' }: { 
             ) : (
               <li key={p}>
                 {p === page ? (
-                  <span aria-current="page" className={`${step} bg-primary text-white tabular-nums`}>
+                  <span aria-current="page" className={`${step} bg-primary text-on-accent tabular-nums`}>
                     {p}
                   </span>
                 ) : (
@@ -65,7 +65,7 @@ export function Pagination({ pageInfo, path, searchParams, noun = 'kayıt' }: { 
         </ol>
 
         {page < pageCount ? (
-          <Link href={href(page + 1)} className={`${step} border border-line bg-white text-ink hover:border-primary hover:bg-primary-soft hover:text-primary`} aria-label="Sonraki sayfa">
+          <Link href={href(page + 1)} className={`${step} border border-line bg-surface text-ink hover:border-primary hover:bg-primary-soft hover:text-primary`} aria-label="Sonraki sayfa">
             <Icon name="chevronRight" />
           </Link>
         ) : (

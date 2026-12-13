@@ -30,7 +30,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
   return (
     <div>
       <PageHeader title={`${classroom.name} · Yoklama`} backHref="/" />
-      <div className="mb-3 flex items-center justify-between rounded-card bg-white px-1 py-1 shadow-[0_1px_3px_rgba(17,24,39,0.08)]">
+      <div className="mb-3 flex items-center justify-between rounded-card bg-surface px-1 py-1 shadow-card">
         {admin && date > earliestDate ? (
           <Link href={`?date=${addDays(date, -1)}`} aria-label="Önceki gün" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-divider">
             <Icon name="chevronLeft" />

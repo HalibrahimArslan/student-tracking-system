@@ -58,15 +58,15 @@ export default async function InstitutionPage() {
       <section aria-label="Kurum özeti" className="grid grid-cols-3 gap-2 sm:gap-3 md:grid-cols-4">
         <Link
           href="/admin/periods"
-          className="card col-span-3 flex flex-col justify-between gap-3 bg-primary p-4 text-white transition-colors hover:bg-primary-dark md:col-span-1"
+          className="card col-span-3 flex flex-col justify-between gap-3 bg-primary p-4 text-on-accent transition-colors hover:bg-primary-dark md:col-span-1"
         >
-          <span className="flex items-center gap-2 text-sm font-medium text-white/80">
+          <span className="flex items-center gap-2 text-sm font-medium text-on-accent/80">
             <Icon name="calendar" className="size-4" />
             Aktif dönem
           </span>
           <span>
             <span className="block truncate text-lg/6 font-bold">{period.name}</span>
-            <span className="block text-sm text-white/80 tabular-nums">
+            <span className="block text-sm text-on-accent/80 tabular-nums">
               {formatShortDate(period.startDate)} – {formatShortDate(period.endDate)}
             </span>
           </span>
@@ -83,24 +83,24 @@ export default async function InstitutionPage() {
       <Link
         href="/admin/whatsapp"
         className={`mt-3 flex min-h-14 items-center gap-3 rounded-card px-4 py-3 transition-colors ${
-          whatsApp ? 'bg-present-soft hover:bg-green-100' : 'bg-late-soft hover:bg-amber-100'
+          whatsApp ? 'bg-present-soft hover:bg-present-soft/70' : 'bg-late-soft hover:bg-late-soft/70'
         }`}
       >
-        <span className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-white ${whatsApp ? 'text-present' : 'text-late'}`}>
+        <span className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-surface ${whatsApp ? 'text-present' : 'text-late'}`}>
           <Icon name={whatsApp ? 'message' : 'alert'} className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`block font-semibold ${whatsApp ? 'text-green-900' : 'text-amber-900'}`}>
+          <span className={`block font-semibold ${whatsApp ? 'text-present-ink' : 'text-late-ink'}`}>
             {whatsApp ? 'Veli bildirimleri WhatsApp ile gidiyor' : 'Veli bildirimleri SMS ile gidiyor'}
           </span>
-          <span className={`block text-sm ${whatsApp ? 'text-green-800' : 'text-amber-800'}`}>
+          <span className={`block text-sm ${whatsApp ? 'text-present-ink' : 'text-late-ink'}`}>
             {whatsApp ? 'Onaylı şablonlarla otomatik gönderilir.' : 'WhatsApp bağlanırsa mesajlar otomatik gönderilir.'}
           </span>
         </span>
-        <span className={`hidden shrink-0 text-sm font-semibold sm:inline ${whatsApp ? 'text-green-900' : 'text-amber-900'}`}>
+        <span className={`hidden shrink-0 text-sm font-semibold sm:inline ${whatsApp ? 'text-present-ink' : 'text-late-ink'}`}>
           {whatsApp ? 'Ayarlar' : 'WhatsApp’ı bağla'}
         </span>
-        <Icon name="chevronRight" className={`size-4 shrink-0 ${whatsApp ? 'text-green-900' : 'text-amber-900'}`} />
+        <Icon name="chevronRight" className={`size-4 shrink-0 ${whatsApp ? 'text-present-ink' : 'text-late-ink'}`} />
       </Link>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-4">
@@ -113,7 +113,7 @@ export default async function InstitutionPage() {
               {g.items.map((m) => (
                 <li key={m.href} className="border-b border-divider last:border-b-0">
                   <Link href={m.href} className="group flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-surface-muted">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-field bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-field bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-on-accent">
                       <Icon name={m.icon} className="size-5" />
                     </span>
                     <span className="min-w-0 flex-1">

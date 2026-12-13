@@ -36,7 +36,7 @@ export function AttendanceForm({ classroomId, date, students, isUpdate }: { clas
   return (
     <form id={form.id} action={action} onSubmit={form.onSubmit} noValidate>
       <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
-        <span className="text-gray-700">{students.length} öğrenci</span>
+        <span className="text-ink-soft">{students.length} öğrenci</span>
         {count.map(([x, n]) => (
           <span key={x} className={TEXT_COLOR[x]}>
             {n} {ATTENDANCE_LABELS[x].short}
@@ -62,7 +62,7 @@ export function AttendanceForm({ classroomId, date, students, isUpdate }: { clas
                   <label
                     key={x}
                     title={ATTENDANCE_LABELS[x].label}
-                    className={`flex size-11 min-w-11 shrink-0 cursor-pointer items-center justify-center bg-white text-[13px] font-bold text-muted hover:bg-surface-muted has-checked:text-white has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-primary sm:w-12 lg:w-24 lg:font-semibold ${i ? 'border-l border-gray-200' : ''} ${STATUS_COLORS[x]}`}
+                    className={`flex size-11 min-w-11 shrink-0 cursor-pointer items-center justify-center bg-surface text-[13px] font-bold text-muted hover:bg-surface-muted has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-primary sm:w-12 lg:w-24 lg:font-semibold ${i ? 'border-l border-line' : ''} ${STATUS_COLORS[x]}`}
                   >
                     <input
                       type="radio"

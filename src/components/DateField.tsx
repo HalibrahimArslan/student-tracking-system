@@ -125,7 +125,7 @@ export function DateField({
         onClick={() => setOpen((o) => !o)}
       >
         <Icon name="calendar" className="size-5 shrink-0 text-primary" />
-        <span className={`min-w-0 flex-1 truncate ${selected ? 'text-ink' : 'text-gray-400'}`}>{selected ? longDate.format(selected) : placeholder}</span>
+        <span className={`min-w-0 flex-1 truncate ${selected ? 'text-ink' : 'text-faint'}`}>{selected ? longDate.format(selected) : placeholder}</span>
         <Icon name="chevronDown" className={`size-4 shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {/* The submitted value. Conform listens to this input. */}
@@ -136,7 +136,7 @@ export function DateField({
           id={panelId}
           role="dialog"
           aria-label={`${label} seçin`}
-          className="absolute top-full left-0 z-30 mt-2 w-[min(21rem,calc(100vw-2rem))] rounded-card border border-line bg-white p-3 shadow-[0_12px_32px_rgba(17,24,39,0.16)]"
+          className="absolute top-full left-0 z-30 mt-2 w-[min(21rem,calc(100vw-2rem))] rounded-card border border-line bg-surface p-3 shadow-[0_12px_32px_rgba(17,24,39,0.16)]"
         >
           <DayPicker
             mode="single"
@@ -166,9 +166,9 @@ export function DateField({
               day: 'flex flex-1 justify-center p-0',
               day_button:
                 'inline-flex size-10 items-center justify-center rounded-full text-sm text-ink tabular-nums hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
-              selected: '[&>button]:bg-primary [&>button]:font-semibold [&>button]:text-white [&>button]:hover:bg-primary-dark',
+              selected: '[&>button]:bg-primary [&>button]:font-semibold [&>button]:text-on-accent [&>button]:hover:bg-primary-dark',
               today: '[&>button]:font-bold [&>button]:text-primary [&>button]:ring-1 [&>button]:ring-primary/40',
-              outside: '[&>button]:text-gray-400',
+              outside: '[&>button]:text-faint',
               disabled: '[&>button]:cursor-not-allowed [&>button]:opacity-30 [&>button]:hover:bg-transparent',
             }}
           />

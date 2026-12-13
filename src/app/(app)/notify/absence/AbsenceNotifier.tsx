@@ -49,7 +49,7 @@ export function AbsenceNotifier({ classroomId, date, institutionName, whatsappEn
             rows={3}
             hint={`Öğrenci adı her mesajda otomatik yazılır · ${summarizeSms(message(students[0]))}`}
           />
-          <Card className="bg-primary-soft p-3 text-sm text-blue-900 shadow-none">
+          <Card className="bg-primary-soft p-3 text-sm text-primary-ink shadow-none">
             <div className="text-xs font-semibold">Örnek mesaj</div>
             {message(students[0])}
           </Card>
