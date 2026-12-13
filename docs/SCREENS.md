@@ -9,21 +9,39 @@ Renk ve köşe değerleri `src/app/globals.css` (`@theme`, `@utility`), ortak bi
 
 ### Renkler
 
-| Ad | Hex | Kullanım | Beyaz üzerinde kontrast |
+Her renk `light-dark(açık, koyu)` olarak tanımlıdır; hangisinin kullanılacağını `<html>` üzerindeki `color-scheme` seçer. Bileşenlerde `bg-white`, `text-white` ya da `gray-*`, `green-*` gibi sabit Tailwind renkleri kullanılmaz, yalnızca aşağıdaki token'lar kullanılır.
+
+| Ad | Açık | Koyu | Kullanım |
 | --- | --- | --- | --- |
-| primary | #1D4ED8 | Ana butonlar, seçili sekme, bağlantılar | 6.7:1 (AA) |
-| primary-soft | #DBEAFE | Bilgi kutusu, rozet zemini | – |
-| ink | #111827 | Ana metin | 17:1 |
-| muted | #4B5563 | Yardımcı metin, etiketler | 7.6:1 |
-| line | #D1D5DB | Kart ve alan kenarlıkları | – |
-| surface-muted | #F9FAFB | Ekran zemini | – |
-| (white) | #FFFFFF | Kartlar, listeler | – |
-| present (Geldi) | #15803D | Yoklama G | 5.0:1 |
-| absent (Gelmedi) | #B91C1C | Yoklama Y, hata, silme | 6.5:1 |
-| late (Geç) | #B45309 | Yoklama GK, uyarı | 5.0:1 |
-| excused (İzinli) | #6D28D9 | Yoklama İ | 7.1:1 |
+| primary | #1D4ED8 | #60A5FA | Ana butonlar, seçili sekme, bağlantılar (açıkta beyaz üzerinde 6.7:1) |
+| primary-dark | #1E40AF | #93C5FD | primary üzerine gelince |
+| primary-soft | #DBEAFE | #172554 | Bilgi kutusu, rozet zemini |
+| primary-ink | #1E3A8A | #BFDBFE | primary-soft üzerindeki metin |
+| on-accent | #FFFFFF | #0B1220 | Dolu primary / durum zemini üzerindeki metin ve ikon |
+| ink | #111827 | #E6EDF3 | Ana metin |
+| ink-soft | #374151 | #C9D1D9 | İkincil koyu metin (seçim hapları, sayaçlar) |
+| muted | #4B5563 | #9DA7B3 | Yardımcı metin, etiketler |
+| faint | #6B7280 | #7D8590 | Yer tutucu, pasif gün |
+| line | #D1D5DB | #30363D | Kart ve alan kenarlıkları |
+| divider | #F3F4F6 | #21262D | Liste ayırıcıları |
+| surface | #FFFFFF | #161B22 | Kartlar, listeler, menüler, alanlar |
+| surface-muted | #F9FAFB | #0D1117 | Ekran zemini |
+| present (Geldi) | #15803D | #4ADE80 | Yoklama G (`-soft` zemin, `-ink` metin) |
+| absent (Gelmedi) | #B91C1C | #F87171 | Yoklama Y, hata, silme (`-soft`, `-ink`) |
+| late (Geç) | #B45309 | #FBBF24 | Yoklama GK, uyarı (`-soft`, `-ink`) |
+| excused (İzinli) | #6D28D9 | #A78BFA | Yoklama İ (`-soft`) |
 
 Yoklama durumları yalnızca renkle değil harfle de ayrılır (G, Y, GK, İ).
+
+Koyu temada gölgeler görünmediği için `shadow-card` ve `shadow-menu` ince bir kenar çizgisine döner. Gölge token'ları `--card-shadow` / `--menu-shadow` değişkenleri üzerinden gider; Tailwind sabit gölge değerlerini derlerken gömdüğü için koyu tema başka türlü bunlara ulaşamaz.
+
+### Tema (açık / koyu)
+
+- Kullanıcı menüsünde **Görünüm: Sistem / Açık / Koyu** seçimi (`ThemePicker`). Varsayılan "Sistem": cihazın ayarını izler.
+- Seçim `theme` çerezinde bir yıl saklanır (`src/lib/theme.ts`). Kök layout çerezi okuyup `<html data-theme="light|dark">` olarak yazar; "Sistem"de öznitelik yoktur ve CSS `prefers-color-scheme`'e bakar. Sayfa ilk yanıtta doğru temayla gelir, yanıp sönme olmaz.
+- Seçim değişince sayfa yenilenmez: `data-theme` ve tarayıcı çubuğu rengi (`theme-color`) anında güncellenir.
+- `themeColor` statiktir (sayfalar önceden işlenebilsin diye): cihaz temasına göre iki değer verir, farklı bir tema seçilmişse `ThemePicker` yüklendikten sonra düzeltir.
+- Giriş ve kurulum ekranlarında seçici yoktur; çerez varsa oradaki tema kullanılır, yoksa cihazınki.
 
 ### Tipografi ve ölçüler
 
@@ -45,7 +63,7 @@ Yoklama durumları yalnızca renkle değil harfle de ayrılır (G, Y, GK, İ).
 | Bileşen | Tanım |
 | --- | --- |
 | PageHeader | Başlık, alt başlık, geri bağlantısı, sağda eylem |
-| Card, Badge, Notice, ListRow | Beyaz kart; durum rozeti (renk + metin); bilgi kutusu (`aria-live`); tüm satırı bağlantı olan liste satırı |
+| Card, Badge, Notice, ListRow | Kart (`surface`); durum rozeti (renk + metin); bilgi kutusu (`aria-live`); tüm satırı bağlantı olan liste satırı |
 | TextField, TextArea, ChipGroup | Etiket üstte, yardım veya hata altta; hap şeklinde radyo / onay kutusu (JavaScript gerektirmez) |
 | SubmitButton | Form gönderilirken pasifleşir, "Kaydediliyor…" gösterir |
 | StickyActionBar | Formun altında sabit kaydet çubuğu (başparmak erişiminde) |
@@ -56,6 +74,8 @@ Yoklama durumları yalnızca renkle değil harfle de ayrılır (G, Y, GK, İ).
 | AppToaster | Başarı bildirimleri sonner toast'ı olarak: telefonda altta (sekme çubuğunun üstünde), masaüstünde sağ altta, 3,5 sn. Sayfada kalan formlar `useServerForm({ successMessage })`, yönlenen işlemler `setFlash()` ile gösterir. Form hataları toast olmaz, alanın yanında kalır. Mesajlarda kişisel veri olmaz. |
 | Pagination | Uzun listelerin altında, sayfa başına 25 kayıt. "120 öğrenci içinden 26–50" sayacı; telefonda ‹ 2 / 5 ›, masaüstünde sayfa numaraları. Sayfa URL'de (`?page=2`); filtre, arama ya da sıralama değişince 1. sayfaya dönülür. Öğrenciler, Dersler, Duyurular, Bildirim geçmişi ve Öğrenci durumu ekranlarında; özet kartları ve CSV tüm kayıtları kapsar. |
 | AppNavigation | Telefonda alt sekme çubuğu, masaüstünde sol menü |
+| UserMenu, ThemePicker | Sağ üstte hesap menüsü: Profil, Görünüm (Sistem / Açık / Koyu), Çıkış yap |
+| Icon | Lucide çizimleri (ISC), 24 birimlik ızgara, 2 px çizgi; 24 px (`size-6`) ya da 20 px (`size-5`) boyutta kullanılır |
 
 ## Akış
 

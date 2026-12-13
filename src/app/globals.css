@@ -1,28 +1,64 @@
 @import "tailwindcss";
 
-/* Design tokens: colors, type and radii in one place (docs/EKRANLAR.md). */
+/* Design tokens: colors, type and radii in one place (docs/SCREENS.md).
+   Every color is light-dark(light, dark): `color-scheme` on <html> picks the value.
+   Theme preference (system / light / dark) comes from the `theme` cookie as <html data-theme> (src/lib/theme.ts). */
 @theme {
-  --color-primary: #1d4ed8;
-  --color-primary-dark: #1e40af;
-  --color-primary-soft: #dbeafe;
-  --color-ink: #111827;
-  --color-muted: #4b5563;
-  --color-line: #d1d5db;
-  --color-divider: #f3f4f6;
-  --color-surface-muted: #f9fafb;
-  --color-present: #15803d;
-  --color-present-soft: #dcfce7;
-  --color-absent: #b91c1c;
-  --color-absent-soft: #fef2f2;
-  --color-late: #b45309;
-  --color-late-soft: #fef3c7;
-  --color-excused: #6d28d9;
-  --color-excused-soft: #ede9fe;
+  --color-primary: light-dark(#1d4ed8, #60a5fa);
+  --color-primary-dark: light-dark(#1e40af, #93c5fd);
+  --color-primary-soft: light-dark(#dbeafe, #172554);
+  --color-primary-ink: light-dark(#1e3a8a, #bfdbfe);
+  /* Text and icons on solid primary/status fills. */
+  --color-on-accent: light-dark(#ffffff, #0b1220);
+  --color-ink: light-dark(#111827, #e6edf3);
+  --color-ink-soft: light-dark(#374151, #c9d1d9);
+  --color-muted: light-dark(#4b5563, #9da7b3);
+  --color-faint: light-dark(#6b7280, #7d8590);
+  --color-line: light-dark(#d1d5db, #30363d);
+  --color-divider: light-dark(#f3f4f6, #21262d);
+  --color-surface: light-dark(#ffffff, #161b22);
+  --color-surface-muted: light-dark(#f9fafb, #0d1117);
+  --color-present: light-dark(#15803d, #4ade80);
+  --color-present-soft: light-dark(#dcfce7, #0f2a1a);
+  --color-present-ink: light-dark(#14532d, #86efac);
+  --color-absent: light-dark(#b91c1c, #f87171);
+  --color-absent-soft: light-dark(#fef2f2, #2d1416);
+  --color-absent-ink: light-dark(#991b1b, #fca5a5);
+  --color-late: light-dark(#b45309, #fbbf24);
+  --color-late-soft: light-dark(#fef3c7, #2b2010);
+  --color-late-ink: light-dark(#78350f, #fcd34d);
+  --color-excused: light-dark(#6d28d9, #a78bfa);
+  --color-excused-soft: light-dark(#ede9fe, #221a3a);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 20px;
   --radius-field: 10px;
-  --shadow-card: 0 1px 3px rgb(17 24 39 / 0.08);
-  --shadow-menu: 0 8px 24px rgb(17 24 39 / 0.12);
+  /* Through plain variables: Tailwind inlines literal shadows, so a dark override would never reach them. */
+  --shadow-card: var(--card-shadow);
+  --shadow-menu: var(--menu-shadow);
+}
+
+/* Theme: follow the device unless the user picked one (data-theme). */
+:root {
+  color-scheme: light dark;
+  --card-shadow: 0 1px 3px rgb(17 24 39 / 0.08);
+  --menu-shadow: 0 8px 24px rgb(17 24 39 / 0.12);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+/* Dark: shadows barely show, so cards and menus get a hairline edge instead. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+    --menu-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme='dark'] {
+  --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --menu-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px rgb(0 0 0 / 0.5);
 }
 
 html {
@@ -46,31 +82,31 @@ summary:focus-visible {
 
 /* Shared component utilities */
 @utility card {
-  @apply rounded-card bg-white shadow-card;
+  @apply rounded-card bg-surface shadow-card;
 }
 @utility btn {
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-field px-4 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-primary text-white hover:bg-primary-dark;
+  @apply btn bg-primary text-on-accent hover:bg-primary-dark;
 }
 @utility btn-secondary {
-  @apply btn border border-primary bg-white text-primary hover:bg-primary-soft;
+  @apply btn border border-primary bg-surface text-primary hover:bg-primary-soft;
 }
 @utility btn-danger {
-  @apply btn border border-absent bg-white text-absent hover:bg-absent-soft;
+  @apply btn border border-absent bg-surface text-absent hover:bg-absent-soft;
 }
 @utility btn-text {
   @apply btn px-2 text-primary hover:underline;
 }
 @utility field {
-  @apply block min-h-12 w-full rounded-field border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-gray-500 focus:border-primary focus:outline-2 focus:outline-primary-soft aria-invalid:border-2 aria-invalid:border-absent;
+  @apply block min-h-12 w-full rounded-field border border-line bg-surface px-3 py-2 text-base text-ink placeholder:text-faint focus:border-primary focus:outline-2 focus:outline-primary-soft aria-invalid:border-2 aria-invalid:border-absent;
 }
 @utility field-label {
   @apply mb-1.5 block text-sm font-medium text-ink;
 }
 @utility chip {
-  @apply inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line bg-white px-3.5 text-sm font-semibold text-gray-700 select-none has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-primary;
+  @apply inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line bg-surface px-3.5 text-sm font-semibold text-ink-soft select-none has-checked:border-primary has-checked:bg-primary has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-primary;
 }
 /* Page header: sticky on scroll (below the phone safe area); absorbs <main>'s top padding.
    Transparent at the top; translucent page background, blur and a hairline once content scrolls under it. */
@@ -78,32 +114,32 @@ summary:focus-visible {
   @apply sticky z-10 top-[env(safe-area-inset-top)] -mx-4 mb-1 -mt-4 flex items-center gap-3 px-4 pt-3 pb-3 transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none md:top-5 md:-mx-4 md:-mt-3 md:mb-3 md:rounded-card md:px-4 md:pt-3;
   &[data-scrolled] {
     /* Phone: full-width frosted strip with a hairline. Desktop: floating glass card 20px from the top, level with the rail. */
-    @apply bg-surface-muted/85 shadow-[inset_0_-1px_0_var(--color-line)] backdrop-blur-md md:bg-white/80 md:shadow-card md:backdrop-blur-lg;
+    @apply bg-surface-muted/85 shadow-[inset_0_-1px_0_var(--color-line)] backdrop-blur-md md:bg-surface/80 md:shadow-card md:backdrop-blur-lg;
   }
 }
 @utility page-header-back {
-  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-card transition-colors hover:bg-primary-soft hover:text-primary;
+  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-colors hover:bg-primary-soft hover:text-primary;
 }
 /* App header (AppNavigation, UserMenu) */
 @utility brand-mark {
-  @apply inline-flex shrink-0 items-center justify-center bg-primary text-white;
+  @apply inline-flex shrink-0 items-center justify-center bg-primary text-on-accent;
 }
 @utility avatar {
-  @apply inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-white;
+  @apply inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-on-accent;
 }
 @utility period-chip {
-  @apply relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-[13px] font-medium whitespace-nowrap text-ink;
+  @apply relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] font-medium whitespace-nowrap text-ink;
 }
 @utility period-chip-link {
   /* 44px hit area around the 32px chip. */
   @apply transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 hover:border-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
 }
 @utility header-search {
-  @apply h-11 w-full rounded-full border border-transparent bg-white pr-10 pl-10 text-[15px] text-ink shadow-card placeholder:text-muted focus:border-primary focus:outline-2 focus:outline-primary-soft [&::-webkit-search-cancel-button]:hidden;
+  @apply h-11 w-full rounded-full border border-transparent bg-surface pr-10 pl-10 text-[15px] text-ink shadow-card placeholder:text-muted focus:border-primary focus:outline-2 focus:outline-primary-soft [&::-webkit-search-cancel-button]:hidden;
 }
 /* Panel that opens to the right of the rail's "Ara" item: slides in from the rail and fades up. */
 @utility rail-search-panel {
-  @apply absolute top-0 left-full z-30 ml-4 w-80 origin-left rounded-card bg-white p-3 shadow-menu;
+  @apply absolute top-0 left-full z-30 ml-4 w-80 origin-left rounded-card bg-surface p-3 shadow-menu;
   animation: rail-search-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -121,28 +157,32 @@ summary:focus-visible {
 }
 /* Keyboard key shown in hints ("Esc", "/", ↵): a small raised key cap. */
 @utility key-cap {
-  @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-b-2 border-line bg-white px-1.5 font-sans text-[11px] font-semibold text-ink;
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-b-2 border-line bg-surface px-1.5 font-sans text-[11px] font-semibold text-ink;
 }
 @utility header-search-kbd {
   @apply pointer-events-none absolute top-1/2 right-3 inline-flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md border border-line px-1.5 font-sans text-xs font-medium text-muted;
 }
 @utility today-status {
-  @apply min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-3.5 text-sm font-medium whitespace-nowrap text-ink shadow-card;
+  @apply min-h-11 shrink-0 items-center gap-2 rounded-full bg-surface px-3.5 text-sm font-medium whitespace-nowrap text-ink shadow-card;
 }
 @utility today-status-pending {
   @apply bg-late-soft font-semibold text-late shadow-none transition-colors hover:bg-late-soft/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-late;
 }
 @utility user-menu-pill {
-  @apply inline-flex min-h-11 max-w-64 items-center gap-2.5 rounded-full bg-white py-1.5 pr-3 pl-1.5 shadow-card transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-expanded:bg-primary-soft;
+  @apply inline-flex min-h-11 max-w-64 items-center gap-2.5 rounded-full bg-surface py-1.5 pr-3 pl-1.5 shadow-card transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-expanded:bg-primary-soft;
 }
 @utility user-menu-avatar {
   @apply inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-expanded:bg-primary-soft;
 }
 @utility user-menu-panel {
-  @apply absolute top-full right-0 z-30 mt-2 w-60 rounded-field border border-divider bg-white p-1.5 shadow-menu;
+  @apply absolute top-full right-0 z-30 mt-2 w-60 rounded-field border border-divider bg-surface p-1.5 shadow-menu;
 }
 @utility menu-item {
   @apply flex min-h-11 items-center gap-2.5 rounded-field px-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary;
+}
+/* One segment of ThemePicker (Sistem / Açık / Koyu); the checked one is raised. */
+@utility theme-option {
+  @apply flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-[7px] text-[13px] font-medium text-muted transition-colors select-none hover:text-ink has-checked:bg-surface has-checked:text-ink has-checked:shadow-card has-focus-visible:outline-2 has-focus-visible:outline-primary;
 }
 @utility list-row {
   @apply flex min-h-14 items-center gap-3 border-b border-divider px-4 py-2 last:border-b-0;
@@ -159,13 +199,22 @@ select.field {
   background-size: 1.125rem;
   cursor: pointer;
 }
+/* Same chevron in the dark muted colour (#9da7b3). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239da7b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme='dark'] select.field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239da7b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
 select.field::-ms-expand {
   display: none;
 }
 
 /* Success toasts (sonner, AppToaster): app colours, radius and font. */
 [data-sonner-toaster] {
-  --normal-bg: white;
+  --normal-bg: var(--color-surface);
   --normal-text: var(--color-ink);
   --normal-border: var(--color-divider);
   --border-radius: var(--radius-field);

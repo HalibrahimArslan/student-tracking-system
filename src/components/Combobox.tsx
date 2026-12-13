@@ -207,7 +207,7 @@ export function Combobox({
           role="listbox"
           aria-label={label}
           tabIndex={-1}
-          className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-72 overflow-y-auto rounded-field border border-line bg-white py-1 shadow-[0_12px_32px_rgba(17,24,39,0.16)]"
+          className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-72 overflow-y-auto rounded-field border border-line bg-surface py-1 shadow-[0_12px_32px_rgba(17,24,39,0.16)]"
         >
           {filtered.map((o, i) => {
             const isSelected = o.value === selected?.value;

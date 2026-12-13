@@ -47,7 +47,7 @@ export default async function NotificationHistoryPage({ searchParams }: PageProp
       </div>
       <nav className="mb-3 flex flex-wrap gap-2" aria-label="Tür">
         {[{ k: undefined, name: 'Tümü' }, ...(Object.keys(NOTIFICATION_TYPE_LABELS) as NotificationType[]).map((k) => ({ k, name: NOTIFICATION_TYPE_LABELS[k] }))].map((x) => (
-          <Link key={x.name} href={x.k ? `?type=${x.k}` : '?'} className={`chip ${type === x.k ? 'border-primary bg-primary text-white' : ''}`}>
+          <Link key={x.name} href={x.k ? `?type=${x.k}` : '?'} className={`chip ${type === x.k ? 'border-primary bg-primary text-on-accent' : ''}`}>
             {x.name}
           </Link>
         ))}

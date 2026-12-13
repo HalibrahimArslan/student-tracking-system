@@ -4,9 +4,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { logOut } from '@/lib/actions/session';
 import { Icon } from './ui';
+import { ThemePicker } from './ThemePicker';
+import type { ThemePreference } from '@/lib/theme';
 
 /**
- * Account menu in the app header: initials avatar button that opens Profile and Log out.
+ * Account menu in the app header: initials avatar button that opens Profile, the colour theme picker and Log out.
  * Disclosure pattern: `aria-expanded` on the button; Escape, an outside click or moving focus away closes it.
  */
 export function UserMenu({
@@ -14,12 +16,14 @@ export function UserMenu({
   initials,
   roleLabel,
   variant,
+  themePreference,
 }: {
   userName: string;
   initials: string;
   roleLabel: string;
   /** `pill`: avatar + name (tablet/desktop). `avatar`: 44px avatar-only button (phone). */
   variant: 'pill' | 'avatar';
+  themePreference: ThemePreference;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -81,6 +85,9 @@ export function UserMenu({
         <Link href="/profile" className="menu-item mt-1" onClick={() => setIsOpen(false)}>
           <Icon name="user" className="size-5 text-muted" /> Profil
         </Link>
+        <div className="my-1 border-y border-divider py-1">
+          <ThemePicker initialPreference={themePreference} />
+        </div>
         <form action={logOut}>
           <button type="submit" className="menu-item w-full text-absent hover:bg-absent-soft">
             <Icon name="logOut" className="size-5" /> Çıkış yap

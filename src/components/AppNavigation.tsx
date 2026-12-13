@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon, type IconName } from './ui';
 import { UserMenu } from './UserMenu';
+import type { ThemePreference } from '@/lib/theme';
 import { StudentSearchMenu } from './StudentSearchMenu';
 
 export type NavItem = { href: string; label: string; icon: IconName };
@@ -62,6 +63,7 @@ export function AppNavigation({
   isAdmin,
   todayLabel,
   pendingAttendanceCount = 0,
+  themePreference,
   children,
 }: {
   items: NavItem[];
@@ -77,6 +79,8 @@ export function AppNavigation({
   todayLabel?: string;
   /** Classes (visible to this user) still waiting for today's attendance. */
   pendingAttendanceCount?: number;
+  /** Saved colour theme choice, for the picker in the account menu. */
+  themePreference: ThemePreference;
   children: ReactNode;
 }) {
   const path = usePathname();
@@ -103,7 +107,7 @@ export function AppNavigation({
             </span>
           </Link>
           <PeriodChip periodName={periodName} range={periodRange} isAdmin={isAdmin} compact />
-          <UserMenu variant="avatar" userName={userName} initials={initials} roleLabel={roleLabel} />
+          <UserMenu variant="avatar" userName={userName} initials={initials} roleLabel={roleLabel} themePreference={themePreference} />
         </div>
       </header>
 
@@ -129,14 +133,14 @@ export function AppNavigation({
               {todayLabel}
             </span>
           ) : null}
-          <UserMenu variant="pill" userName={userName} initials={initials} roleLabel={roleLabel} />
+          <UserMenu variant="pill" userName={userName} initials={initials} roleLabel={roleLabel} themePreference={themePreference} />
         </div>
       </header>
 
       <div className="mx-auto flex w-full max-w-[1680px] items-start md:gap-6 md:px-6">
         <nav
           aria-label="Ana menü"
-          className="sticky top-5 z-30 hidden w-[96px] shrink-0 flex-col items-center gap-2 rounded-[48px] bg-white px-2 py-4 shadow-[0_4px_20px_rgba(17,24,39,0.08)] md:flex"
+          className="sticky top-5 z-30 hidden w-[96px] shrink-0 flex-col items-center gap-2 rounded-[48px] bg-surface px-2 py-4 shadow-[0_4px_20px_rgba(17,24,39,0.08)] md:flex"
         >
           <StudentSearchMenu />
           <span aria-hidden="true" className="my-0.5 h-px w-10 bg-divider" />
@@ -152,7 +156,7 @@ export function AppNavigation({
                 <span
                   className={`inline-flex size-[52px] items-center justify-center rounded-full transition-colors duration-150 ${
                     active
-                      ? 'bg-primary text-white shadow-[0_4px_12px_rgba(29,78,216,0.35)]'
+                      ? 'bg-primary text-on-accent shadow-[0_4px_12px_rgba(29,78,216,0.35)]'
                       : 'bg-surface-muted text-ink group-hover:bg-primary-soft group-hover:text-primary'
                   }`}
                 >
@@ -168,7 +172,7 @@ export function AppNavigation({
 
       <nav
         aria-label="Ana menü"
-        className="fixed inset-x-0 bottom-0 z-20 grid border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
