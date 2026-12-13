@@ -281,7 +281,7 @@ export function ChipGroup({
  */
 export function SwitchField({ label, field }: { label: string; field: ConformField }) {
   return (
-    <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4">
+    <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4 has-disabled:cursor-not-allowed">
       <span>{label}</span>
       <input
         key={field.key}

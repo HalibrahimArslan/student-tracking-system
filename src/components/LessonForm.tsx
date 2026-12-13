@@ -8,7 +8,7 @@ import { lessonLogSchema } from '@/lib/schemas';
 import type { LessonLog } from '@/lib/types';
 import { DateField } from './DateField';
 import { SubmitButton } from './SubmitButton';
-import { FieldError, TextField, StickyActionBar, ChipGroup, Card, TextArea } from './ui';
+import { FieldError, TextField, StickyActionBar, ChipGroup, Card, SwitchField, TextArea } from './ui';
 
 export function LessonForm({ lesson, classrooms, subjects, today, previousTopic, readOnly }: {
   lesson?: LessonLog;
@@ -49,10 +49,7 @@ export function LessonForm({ lesson, classrooms, subjects, today, previousTopic,
           <TextField label="İşlenen konu" field={fields.topic} maxLength={120} />
           <TextArea label="Açıklama (isteğe bağlı)" field={fields.notes} maxLength={1000} rows={3} />
           <TextArea label="Ödev (isteğe bağlı)" field={fields.homework} maxLength={500} rows={3} />
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-            <input key={fields.notifyHomework.key} type="checkbox" name={fields.notifyHomework.name} form={fields.notifyHomework.formId} defaultChecked={!!fields.notifyHomework.initialValue} className="size-5 accent-primary" />
-            Ödev varsa kaydettikten sonra velilere bildir
-          </label>
+          <SwitchField label="Ödev varsa kaydettikten sonra velilere bildir" field={fields.notifyHomework} />
         </Card>
       </fieldset>
       <FieldError id={form.errorId}>{form.errors?.[0]}</FieldError>
