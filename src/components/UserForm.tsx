@@ -8,7 +8,7 @@ import { saveUser } from '@/lib/actions/institution';
 import { userSchema } from '@/lib/schemas';
 import type { User } from '@/lib/types';
 import { SubmitButton } from './SubmitButton';
-import { FieldError, ChipGroup, Card, StickyActionBar, TextField } from './ui';
+import { FieldError, ChipGroup, Card, StickyActionBar, SwitchField, TextField } from './ui';
 
 export function UserForm({ user, isSelf }: { user?: User; isSelf: boolean }) {
   const [lastResult, action] = useActionState(saveUser.bind(null, user?.id ?? null), undefined);
@@ -54,10 +54,7 @@ export function UserForm({ user, isSelf }: { user?: User; isSelf: boolean }) {
                 { label: 'Yönetici', value: 'admin' },
               ]}
             />
-            <label className="flex min-h-12 cursor-pointer items-center justify-between">
-              <span>Hesap aktif</span>
-              <input key={fields.isActive.key} type="checkbox" name={fields.isActive.name} form={fields.isActive.formId} defaultChecked={!!fields.isActive.initialValue} className="size-6 accent-primary" />
-            </label>
+            <SwitchField label="Hesap aktif" field={fields.isActive} />
           </>
         ) : null}
       </Card>

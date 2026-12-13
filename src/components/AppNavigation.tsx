@@ -97,7 +97,7 @@ export function AppNavigation({
         <div className="flex h-13 items-center gap-2 pr-1.5 pl-4">
           <Link href="/" className="flex min-w-0 flex-1 items-center rounded-field">
             <span className="min-w-0">
-              <span className="block truncate text-lg/6 font-extrabold tracking-[-0.02em] text-ink">{institutionName}</span>
+              <span className="block truncate text-xl/6.5 font-extrabold tracking-[-0.02em] text-ink">{institutionName}</span>
               {pendingLabel ? (
                 <span className="flex items-center gap-1.5 truncate text-xs font-medium text-late">
                   <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-late" />
@@ -116,7 +116,7 @@ export function AppNavigation({
         <div className="flex min-w-0 items-center gap-3">
           {/* Institution name first and largest; the period chip ("Dönem 26/27") sits to its right. */}
           <Link href="/" className="flex min-w-0 items-center rounded-field">
-            <span className="truncate text-[22px]/7 font-extrabold tracking-[-0.025em] text-ink">{institutionName}</span>
+            <span className="truncate text-[26px]/8 font-extrabold tracking-[-0.025em] text-ink">{institutionName}</span>
           </Link>
           <span aria-hidden="true" className="h-5 w-px shrink-0 bg-line" />
           <PeriodChip periodName={periodName} range={periodRange} isAdmin={isAdmin} />

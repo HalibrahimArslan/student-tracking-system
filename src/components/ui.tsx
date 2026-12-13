@@ -275,6 +275,28 @@ export function ChipGroup({
   );
 }
 
+/**
+ * On/off switch for a boolean field: a real checkbox (`role="switch"`) styled as a sliding toggle.
+ * The whole row is the hit area. Works without JavaScript.
+ */
+export function SwitchField({ label, field }: { label: string; field: ConformField }) {
+  return (
+    <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4">
+      <span>{label}</span>
+      <input
+        key={field.key}
+        type="checkbox"
+        role="switch"
+        name={field.name}
+        form={field.formId}
+        defaultChecked={!!field.initialValue}
+        className="peer sr-only"
+      />
+      <span aria-hidden="true" className="switch-track" />
+    </label>
+  );
+}
+
 /** Drops undefined props so they do not override values taken from a Conform field. */
 function stripUndefined<T extends object>(o: T): Partial<T> {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;

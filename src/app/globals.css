@@ -18,6 +18,8 @@
   --color-divider: light-dark(#f3f4f6, #21262d);
   --color-surface: light-dark(#ffffff, #161b22);
   --color-surface-muted: light-dark(#f9fafb, #0d1117);
+  /* Knob of a switch (SwitchField): stays light on both the off and on track. */
+  --color-thumb: light-dark(#ffffff, #e6edf3);
   --color-present: light-dark(#15803d, #4ade80);
   --color-present-soft: light-dark(#dcfce7, #0f2a1a);
   --color-present-ink: light-dark(#14532d, #86efac);
@@ -104,6 +106,10 @@ summary:focus-visible {
 }
 @utility field-label {
   @apply mb-1.5 block text-sm font-medium text-ink;
+}
+/* Track + knob of SwitchField; follows the sr-only checkbox (`peer`) right before it. */
+@utility switch-track {
+  @apply relative inline-flex h-7 w-12 shrink-0 rounded-full bg-line transition-colors duration-200 peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-6 after:rounded-full after:bg-thumb after:shadow-[0_1px_3px_rgb(0_0_0/0.25)] after:transition-transform after:duration-200 peer-checked:after:translate-x-5 motion-reduce:transition-none motion-reduce:after:transition-none;
 }
 @utility chip {
   @apply inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line bg-surface px-3.5 text-sm font-semibold text-ink-soft select-none has-checked:border-primary has-checked:bg-primary has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-primary;
