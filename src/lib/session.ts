@@ -1,6 +1,6 @@
 import 'server-only';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { queryOne, execute } from './db';
 import type { User } from './types';
@@ -29,10 +29,12 @@ export async function createSession(userId: number) {
   const token = randomBytes(32).toString('hex');
   const endDate = new Date(Date.now() + SESSION_LIFETIME_DAYS * 86400_000);
   execute('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, userId, endDate.toISOString());
+  // Yerel ağda (http://10.x.x.x) secure çerez tarayıcıda saklanmaz; yalnızca HTTPS isteklerde işaretle.
+  const proto = (await headers()).get('x-forwarded-proto')?.split(',')[0]?.trim();
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: proto === 'https',
     path: '/',
     expires: endDate,
   });
