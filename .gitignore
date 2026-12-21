@@ -46,3 +46,7 @@ next-env.d.ts
 
 # Claude Code worktrees
 /.claude/worktrees/
+
+# Go API
+/api/server
+/api/*.test
